@@ -9,8 +9,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root { color-scheme: dark; }
-    * { box-sizing: border-box; }
+    :root {
+      color-scheme: dark;
+    }
+    * {
+      box-sizing: border-box;
+    }
     body {
       font-family: 'Prompt', 'Sarabun', system-ui, -apple-system, sans-serif;
       background: #09090b;
@@ -18,6 +22,7 @@
       margin: 0;
       overflow-x: hidden;
     }
+    /* Strict icon & button sizing guards to prevent mobile WebView overflow */
     svg {
       width: 18px;
       height: 18px;
@@ -44,7 +49,9 @@
       width: 100%;
       height: 100%;
     }
-    .meter-fill { transition: width 60ms linear; }
+    .meter-fill {
+      transition: width 60ms linear;
+    }
   </style>
 </head>
 <body class="min-h-screen bg-zinc-950 text-zinc-100">
@@ -72,7 +79,7 @@
       </div>
     </header>
 
-    <!-- Toast / Message Box -->
+    <!-- Toast / Message Box (never alert) -->
     <div id="toastBox" class="mb-4 hidden rounded-xl border border-sky-500/40 bg-sky-950/60 px-4 py-2.5 text-xs font-medium text-sky-100"></div>
 
     <!-- Main Grid -->
@@ -217,6 +224,9 @@
     (() => {
       'use strict';
 
+      // =====================================================================
+      // 1. Default Preloaded 7-Scene HIS Project (matches His.json 58.41s)
+      // =====================================================================
       const DEFAULT_PROJECT = {
         title: 'His',
         updatedAt: 1798544600720,
@@ -225,8 +235,15 @@
         bgmVolume: 20,
         scenes: [
           {
-            id: 1, short: 'HOOK', tag: 'HOOK • ปัญหาที่ทุกคนเจอ!', start: 0, end: 7.88, defaultDuration: 9,
-            theme: 'purple', sfx: 'alert', mood: 'panic',
+            id: 1,
+            short: 'HOOK',
+            tag: 'HOOK • ปัญหาที่ทุกคนเจอ!',
+            start: 0,
+            end: 7.88,
+            defaultDuration: 9,
+            theme: 'purple',
+            sfx: 'alert',
+            mood: 'panic',
             narration: 'ไปหาหมอแค่ปวดหัว แต่ทำไมรอคิวตั้ง 3 ชั่วโมง!? เคยสงสัยไหมว่าข้างหลังมันเกิดอะไรขึ้น!',
             phrases: [
               { at: 0, text: 'ไปหาหมอแค่ปวดหัว...', highlight: 'ปวดหัว', color: '#facc15', sfx: 'pop' },
@@ -235,8 +252,15 @@
             ]
           },
           {
-            id: 2, short: 'ยุคเก่า', tag: 'OLD SYSTEM • ยุคกระดาษ', start: 7.88, end: 16.16, defaultDuration: 10,
-            theme: 'cream', sfx: 'whoosh', mood: 'stressed',
+            id: 2,
+            short: 'ยุคเก่า',
+            tag: 'OLD SYSTEM • ยุคกระดาษ',
+            start: 7.88,
+            end: 16.16,
+            defaultDuration: 10,
+            theme: 'cream',
+            sfx: 'whoosh',
+            mood: 'stressed',
             narration: 'เอกสารกระดาษกองเป็นภูเขา ลายมือหมออ่านไม่ออก แถมแต่ละแผนกไม่คุยกัน ข้อมูลหายซ้ำซ้อน!',
             phrases: [
               { at: 0, text: 'เอกสารกระดาษกองโต!', highlight: 'กองโต!', color: '#f97316', sfx: 'pop' },
@@ -245,8 +269,15 @@
             ]
           },
           {
-            id: 3, short: 'HIS', tag: 'HERO • HIS โผล่แล้ว!', start: 16.16, end: 24.44, defaultDuration: 11,
-            theme: 'bright', sfx: 'ding', mood: 'hero',
+            id: 3,
+            short: 'HIS',
+            tag: 'HERO • HIS โผล่แล้ว!',
+            start: 16.16,
+            end: 24.44,
+            defaultDuration: 11,
+            theme: 'bright',
+            sfx: 'ding',
+            mood: 'hero',
             narration: 'และนี่คือพระเอกของเรา! HIS หรือ Hospital Information System ที่รวมทุกอย่างไว้ในที่เดียว!',
             phrases: [
               { at: 0, text: 'พระเอกโผล่แล้ว: HIS!', highlight: 'HIS!', color: '#facc15', sfx: 'ding' },
@@ -255,8 +286,15 @@
             ]
           },
           {
-            id: 4, short: 'Queue', tag: 'SPEED • เร็วขึ้น 10 เท่า', start: 24.44, end: 33.97, defaultDuration: 11,
-            theme: 'dark', sfx: 'pop', mood: 'happy',
+            id: 4,
+            short: 'Queue',
+            tag: 'SPEED • เร็วขึ้น 10 เท่า',
+            start: 24.44,
+            end: 33.97,
+            defaultDuration: 11,
+            theme: 'dark',
+            sfx: 'pop',
+            mood: 'happy',
             narration: 'ด้วย EHR รู้ประวัติแพ้ยาใน 1 วินาที แถมมี Smart Queue จัดคิวอัจฉริยะ ไม่ต้องนั่งรอแบบงง ๆ!',
             phrases: [
               { at: 0, text: 'EHR: รู้ประวัติแพ้ยาใน 1 วิ!', highlight: '1 วิ!', color: '#4ade80', sfx: 'ding' },
@@ -265,8 +303,15 @@
             ]
           },
           {
-            id: 5, short: 'CPOE', tag: 'REALTIME • วิ่งไวสุด!', start: 33.97, end: 42.19, defaultDuration: 11,
-            theme: 'purple', sfx: 'whoosh', mood: 'excited',
+            id: 5,
+            short: 'CPOE',
+            tag: 'REALTIME • วิ่งไวสุด!',
+            start: 33.97,
+            end: 42.19,
+            defaultDuration: 11,
+            theme: 'purple',
+            sfx: 'whoosh',
+            mood: 'excited',
             narration: 'หมอสั่งยาออนไลน์ด้วย CPOE ผลแล็บเด้งตรงเข้าจอ แถมห้องยาเช็กยาตีกันให้อัตโนมัติ!',
             phrases: [
               { at: 0, text: 'หมอสั่งยาออนไลน์ CPOE', highlight: 'CPOE', color: '#facc15', sfx: 'pop' },
@@ -275,8 +320,15 @@
             ]
           },
           {
-            id: 6, short: 'PDPA', tag: 'SECURITY • ปลอดภัยสุดๆ', start: 42.19, end: 50.26, defaultDuration: 10,
-            theme: 'dark', sfx: 'ding', mood: 'confident',
+            id: 6,
+            short: 'PDPA',
+            tag: 'SECURITY • ปลอดภัยสุดๆ',
+            start: 42.19,
+            end: 50.26,
+            defaultDuration: 10,
+            theme: 'dark',
+            sfx: 'ding',
+            mood: 'confident',
             narration: 'คิดเงินแม่นยำ เบิกสิทธิ์ไว แถมล็อกข้อมูลผู้ป่วยแน่นหนาด้วยมาตรฐานความปลอดภัย PDPA!',
             phrases: [
               { at: 0, text: 'คิดเงินแม่น เบิกสิทธิ์ไว!', highlight: 'เบิกสิทธิ์ไว!', color: '#facc15', sfx: 'pop' },
@@ -285,8 +337,15 @@
             ]
           },
           {
-            id: 7, short: 'สรุป', tag: 'SUMMARY • SMART HOSPITAL', start: 50.26, end: 58.41, defaultDuration: 10,
-            theme: 'bright', sfx: 'ding', mood: 'hero',
+            id: 7,
+            short: 'สรุป',
+            tag: 'SUMMARY • SMART HOSPITAL',
+            start: 50.26,
+            end: 58.41,
+            defaultDuration: 10,
+            theme: 'bright',
+            sfx: 'ding',
+            mood: 'hero',
             narration: 'นี่แหละเบื้องหลังที่ทำให้โรงพยาบาลยุคใหม่ เร็ว ปลอดภัย และไม่พลาด! ก้าวสู่ Smart Hospital!',
             phrases: [
               { at: 0, text: 'เบื้องหลังโรงพยาบาลยุคใหม่', highlight: 'ยุคใหม่', color: '#facc15', sfx: 'pop' },
@@ -305,6 +364,9 @@
         dark:   { bgTop: '#0f172a', bgBot: '#020617', ray: 'rgba(74, 222, 128, 0.14)',  pillBg: '#09090b', pillBorder: '#4ade80' }
       };
 
+      // =====================================================================
+      // 2. Application State & Audio Engine
+      // =====================================================================
       const canvas = document.getElementById('studioCanvas');
       const ctx = canvas.getContext('2d');
       const W = canvas.width;
@@ -313,25 +375,23 @@
       let project = structuredClone(DEFAULT_PROJECT);
       let currentTime = 0;
       let isPlaying = false;
-      let rafId = null;
       let lastFrameTs = 0;
       let sfxEnabled = true;
       let lastTriggeredSceneId = null;
       let lastTriggeredPhraseKey = '';
+      let shakeIntensity = 0;
 
-      // Audio graph (single-attach guards so MediaRecorder always gets audio)
+      // Audio objects (persistent masterDest so all tracks always route into MediaRecorder)
       let audioCtx = null;
       let masterDest = null;
-      let bgmGain = null;
+      let sceneAudioEls = {};
+      let sceneAudioUrls = {};
+      let sceneAnalysers = {};
+      let activeSceneAudioId = null;
+
       let bgmEl = null;
       let bgmUrl = null;
-      let bgmMediaSource = null;
-
-      const sceneAudioEls = {};
-      const sceneAudioUrls = {};
-      const sceneMediaSources = {};
-      const sceneAnalysers = {};
-      let activeSceneAudioId = null;
+      let bgmGain = null;
 
       // Recorder
       let mediaRecorder = null;
@@ -349,7 +409,7 @@
         );
         box.classList.remove('hidden');
         clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(() => box.classList.add('hidden'), 4200);
+        showToast._timer = setTimeout(() => box.classList.add('hidden'), 3800);
       }
 
       async function ensureAudioContext() {
@@ -367,26 +427,6 @@
         }
       }
 
-      function attachSceneAudioNode(sceneId, el) {
-        if (!audioCtx || sceneMediaSources[sceneId]) return;
-        const src = audioCtx.createMediaElementSource(el);
-        const analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 512;
-        const dataArray = new Uint8Array(analyser.frequencyBinCount);
-        src.connect(analyser);
-        analyser.connect(audioCtx.destination);
-        analyser.connect(masterDest);
-        sceneMediaSources[sceneId] = src;
-        sceneAnalysers[sceneId] = { analyser, dataArray };
-      }
-
-      function attachBgmAudioNode(el) {
-        if (!audioCtx || bgmMediaSource || !bgmGain) return;
-        const src = audioCtx.createMediaElementSource(el);
-        src.connect(bgmGain);
-        bgmMediaSource = src;
-      }
-
       function playSfx(type) {
         if (!sfxEnabled) return;
         try {
@@ -394,6 +434,7 @@
           const now = audioCtx.currentTime;
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
+
           const connectTargets = (node) => {
             node.connect(audioCtx.destination);
             if (masterDest) node.connect(masterDest);
@@ -405,32 +446,47 @@
             osc.frequency.exponentialRampToValueAtTime(760, now + 0.09);
             gain.gain.setValueAtTime(0.18, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+            osc.connect(gain);
+            connectTargets(gain);
+            osc.start(now);
+            osc.stop(now + 0.12);
           } else if (type === 'whoosh') {
             osc.type = 'triangle';
             osc.frequency.setValueAtTime(520, now);
             osc.frequency.exponentialRampToValueAtTime(120, now + 0.22);
             gain.gain.setValueAtTime(0.16, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            osc.connect(gain);
+            connectTargets(gain);
+            osc.start(now);
+            osc.stop(now + 0.25);
           } else if (type === 'ding') {
             osc.type = 'sine';
             osc.frequency.setValueAtTime(880, now);
             osc.frequency.setValueAtTime(1318.5, now + 0.08);
             gain.gain.setValueAtTime(0.16, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
-          } else {
+            osc.connect(gain);
+            connectTargets(gain);
+            osc.start(now);
+            osc.stop(now + 0.38);
+          } else if (type === 'alert') {
             osc.type = 'sawtooth';
             osc.frequency.setValueAtTime(620, now);
             osc.frequency.setValueAtTime(440, now + 0.11);
             gain.gain.setValueAtTime(0.12, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+            osc.connect(gain);
+            connectTargets(gain);
+            osc.start(now);
+            osc.stop(now + 0.28);
           }
-          osc.connect(gain);
-          connectTargets(gain);
-          osc.start(now);
-          osc.stop(now + 0.3);
         } catch (_) {}
       }
 
+      // =====================================================================
+      // 3. Timeline & Auto-Fit Helpers
+      // =====================================================================
       function recalculateTimeline() {
         let cursor = 0;
         project.scenes.forEach((sc) => {
@@ -440,26 +496,32 @@
           cursor = sc.end;
         });
         project.totalDuration = Number(cursor.toFixed(2));
-        document.getElementById('seekSlider').max = String(project.totalDuration);
+        const seek = document.getElementById('seekSlider');
+        seek.max = String(project.totalDuration);
       }
 
       function getSceneAtTime(t) {
         const scenes = project.scenes;
         for (let i = 0; i < scenes.length; i++) {
-          if (t >= scenes[i].start && t < scenes[i].end) return { scene: scenes[i], index: i };
+          if (t >= scenes[i].start && t < scenes[i].end) {
+            return { scene: scenes[i], index: i };
+          }
         }
         return { scene: scenes[scenes.length - 1], index: scenes.length - 1 };
       }
 
       function stopAllSceneAudio() {
         Object.values(sceneAudioEls).forEach((el) => {
-          try { el.pause(); el.currentTime = 0; } catch (_) {}
+          try {
+            el.pause();
+            el.currentTime = 0;
+          } catch (_) {}
         });
         activeSceneAudioId = null;
         document.getElementById('activeAudioLabel').textContent = '-';
       }
 
-      async function syncSceneAudio(scene, localT) {
+      function syncSceneAudio(scene, localT) {
         const audioEl = sceneAudioEls[scene.id];
         if (!audioEl || !isPlaying) {
           if (activeSceneAudioId !== null && activeSceneAudioId !== scene.id) {
@@ -469,25 +531,27 @@
           }
           return;
         }
-        await ensureAudioContext();
-        attachSceneAudioNode(scene.id, audioEl);
+
         if (activeSceneAudioId !== scene.id) {
           stopAllSceneAudio();
           activeSceneAudioId = scene.id;
           document.getElementById('activeAudioLabel').textContent = `S${scene.id} (${scene.short})`;
           try {
             audioEl.currentTime = Math.max(0, Math.min(localT, audioEl.duration || localT));
-            await audioEl.play();
+            audioEl.play().catch(() => {});
           } catch (_) {}
+        } else if (audioEl.paused && localT < (audioEl.duration || 999)) {
+          audioEl.play().catch(() => {});
         }
       }
 
+      // =====================================================================
+      // 4. AnalyserNode RMS Lip-Sync (only moves when speaking / cadence)
+      // =====================================================================
       function computeLipSync(scene, localT) {
         const threshold = Number(project.lipSyncThreshold ?? 0.015);
         const audioEl = sceneAudioEls[scene.id];
         const analyserPack = sceneAnalysers[scene.id];
-        const bar = document.getElementById('rmsMeterBar');
-        const stateTxt = document.getElementById('mouthStateText');
 
         if (audioEl && analyserPack && isPlaying && !audioEl.paused && !audioEl.ended) {
           const { analyser, dataArray } = analyserPack;
@@ -498,18 +562,32 @@
             sumSq += v * v;
           }
           const rms = Math.sqrt(sumSq / dataArray.length);
+          const bar = document.getElementById('rmsMeterBar');
+          const stateTxt = document.getElementById('mouthStateText');
           if (bar) bar.style.width = `${Math.min(100, (rms / 0.14) * 100)}%`;
+
           if (rms > threshold) {
-            if (stateTxt) { stateTxt.textContent = 'กำลังพูด'; stateTxt.className = 'font-bold text-emerald-400'; }
+            if (stateTxt) {
+              stateTxt.textContent = 'กำลังพูด';
+              stateTxt.className = 'font-bold text-emerald-400';
+            }
             return Math.min(1, (rms - threshold) * 18 + 0.35);
           }
-          if (stateTxt) { stateTxt.textContent = 'หุบปาก'; stateTxt.className = 'font-bold text-zinc-400'; }
+          if (stateTxt) {
+            stateTxt.textContent = 'หุบปาก';
+            stateTxt.className = 'font-bold text-zinc-400';
+          }
           return 0;
         }
 
+        const bar = document.getElementById('rmsMeterBar');
+        const stateTxt = document.getElementById('mouthStateText');
         if (!isPlaying) {
           if (bar) bar.style.width = '0%';
-          if (stateTxt) { stateTxt.textContent = 'หุบปาก'; stateTxt.className = 'font-bold text-zinc-400'; }
+          if (stateTxt) {
+            stateTxt.textContent = 'หุบปาก';
+            stateTxt.className = 'font-bold text-zinc-400';
+          }
           return 0;
         }
 
@@ -518,17 +596,28 @@
           const nextAt = phrases[idx + 1] ? phrases[idx + 1].at : (scene.end - scene.start);
           return localT >= p.at && localT < nextAt - 0.25;
         });
+
         if (activePhrase) {
           const cadence = Math.abs(Math.sin(localT * 14));
           if (bar) bar.style.width = `${Math.round(cadence * 45)}%`;
-          if (stateTxt) { stateTxt.textContent = 'พูด (ไกด์)'; stateTxt.className = 'font-bold text-amber-300'; }
+          if (stateTxt) {
+            stateTxt.textContent = 'พูด (ไกด์)';
+            stateTxt.className = 'font-bold text-amber-300';
+          }
           return cadence > 0.22 ? cadence : 0;
         }
+
         if (bar) bar.style.width = '0%';
-        if (stateTxt) { stateTxt.textContent = 'หุบปาก'; stateTxt.className = 'font-bold text-zinc-400'; }
+        if (stateTxt) {
+          stateTxt.textContent = 'หุบปาก';
+          stateTxt.className = 'font-bold text-zinc-400';
+        }
         return 0;
       }
 
+      // =====================================================================
+      // 5. Canvas 2D Renderer (9:16 Viral Hook + HUD Badges + Lip-Sync)
+      // =====================================================================
       function roundRectPath(x, y, w, h, r) {
         ctx.beginPath();
         ctx.roundRect(x, y, w, h, r);
@@ -539,23 +628,28 @@
         ctx.translate(x, y);
         ctx.scale(scale, scale);
         ctx.globalAlpha = alpha;
+
         ctx.fillStyle = 'rgba(0,0,0,0.42)';
         roundRectPath(-w / 2 + 4, -h / 2 + 6, w, h, 20);
         ctx.fill();
+
         ctx.fillStyle = bgColor;
         ctx.strokeStyle = '#09090b';
         ctx.lineWidth = 6;
         roundRectPath(-w / 2, -h / 2, w, h, 20);
         ctx.fill();
         ctx.stroke();
+
         ctx.strokeStyle = borderColor;
         ctx.lineWidth = 3;
         roundRectPath(-w / 2 + 3, -h / 2 + 3, w - 6, h - 6, 17);
         ctx.stroke();
+
         ctx.font = '32px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(icon, 0, label ? -12 : 2);
+
         if (label) {
           ctx.fillStyle = '#ffffff';
           ctx.font = '700 17px Prompt, sans-serif';
@@ -569,6 +663,7 @@
         const easePop = 0.65 + 0.35 * Math.sin(pop * Math.PI * 0.55);
         const cx = W / 2;
 
+        ctx.save();
         if (scene.id === 1) {
           const bob = Math.sin(t * 5) * 9;
           const shake = Math.sin(t * 18) * 3;
@@ -591,6 +686,7 @@
           ctx.textAlign = 'center';
           ctx.fillText('✖', cx, 276);
           ctx.restore();
+
           drawHudCard(175 - drift, 265 + Math.sin(t * 3.5) * 7, 155, 88, '#f97316', '#451a03', '📁', 'เอกสารกองโต', easePop);
           drawHudCard(545 + drift, 265 + Math.sin(t * 3.5 + 1.5) * 7, 155, 88, '#ef4444', '#450a0a', '⚠️', 'ไม่เชื่อมกัน!', easePop);
           drawHudCard(cx, 355 + Math.sin(t * 4) * 5, 230, 62, '#fb7185', '#09090b', '📄', 'ลายมืออ่านไม่ออก', easePop * 0.92);
@@ -605,6 +701,7 @@
             const bob = Math.sin(t * 4 + i * 1.1) * 7;
             const x = cx + it.dx;
             const y = it.dy + bob;
+
             ctx.save();
             ctx.beginPath();
             ctx.moveTo(x, y + 36);
@@ -615,21 +712,235 @@
             ctx.lineDashOffset = -t * 36;
             ctx.stroke();
             ctx.restore();
+
             drawHudCard(x, y, 118, 84, it.color, '#0f172a', it.icon, it.label, easePop);
           });
-          drawHudCard(cx, 355 + Math.sin(t * 6) * 4, 290, 52, '#4ade80', '#064e3b', '🏥', 'HIS ONE SYSTEM', easePop);
+
+          const pulse = 1 + Math.sin(t * 6) * 0.04;
+          ctx.save();
+          ctx.translate(cx, 355);
+          ctx.scale(pulse * easePop, pulse * easePop);
+          ctx.fillStyle = 'rgba(6, 78, 59, 0.92)';
+          ctx.strokeStyle = '#4ade80';
+          ctx.lineWidth = 4;
+          roundRectPath(-145, -24, 290, 48, 24);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#4ade80';
+          ctx.beginPath();
+          ctx.arc(-112, 0, 7, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 19px Prompt, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('HIS CORE • SYNCED', 10, 1);
+          ctx.restore();
         } else if (scene.id === 4) {
-          drawHudCard(185, 285 + Math.sin(t * 4) * 6, 175, 88, '#4ade80', '#052e16', '⚡', 'แพ้ยา 1 วิ', easePop);
-          drawHudCard(535, 285 + Math.sin(t * 4 + 1.2) * 6, 185, 88, '#facc15', '#1e1b4b', '📲', 'Smart Queue', easePop);
+          drawHudCard(cx, 255 + Math.sin(t * 3.8) * 6, 265, 96, '#facc15', '#0f172a', '🎟️', 'คิวถัดไป: A-042', easePop);
+          drawHudCard(165, 348 + Math.sin(t * 4.5 + 1) * 6, 155, 76, '#38bdf8', '#0f172a', '⚡', 'เรียกคิวไว', easePop * 0.95);
+          drawHudCard(555, 348 + Math.sin(t * 4.5 + 2) * 6, 155, 76, '#4ade80', '#052e16', '✅', 'ลดเวลารอ', easePop * 0.95);
         } else if (scene.id === 5) {
-          drawHudCard(180, 285 + Math.sin(t * 5) * 6, 175, 88, '#facc15', '#1e1b4b', '🩺', 'CPOE สั่งยา', easePop);
-          drawHudCard(540, 285 + Math.sin(t * 5 + 1) * 6, 185, 88, '#38bdf8', '#082f49', '🛡️', 'เช็กยาตีกัน', easePop);
+          const nodes = [
+            { x: 165, y: 270, icon: '🧪', label: 'LAB ผลไว', color: '#38bdf8' },
+            { x: cx, y: 235, icon: '💻', label: 'CPOE สั่งยา', color: '#facc15' },
+            { x: 555, y: 270, icon: '🩻', label: 'X-RAY / PACS', color: '#a78bfa' }
+          ];
+          nodes.forEach((n, i) => {
+            const ny = n.y + Math.sin(t * 4 + i * 1.3) * 7;
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(n.x, ny + 40);
+            ctx.lineTo(cx, 445);
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+            ctx.lineWidth = 3;
+            ctx.setLineDash([6, 10]);
+            ctx.lineDashOffset = -t * 52;
+            ctx.stroke();
+            ctx.restore();
+
+            const u = (t * 0.8 + i * 0.33) % 1;
+            const dx = n.x + (cx - n.x) * u;
+            const dy = (ny + 40) + (445 - (ny + 40)) * u;
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath();
+            ctx.arc(dx, dy, 6, 0, Math.PI * 2);
+            ctx.fill();
+
+            drawHudCard(n.x, ny, 152, 86, n.color, '#0f172a', n.icon, n.label, easePop);
+          });
         } else if (scene.id === 6) {
-          drawHudCard(185, 285 + Math.sin(t * 3.5) * 6, 175, 88, '#38bdf8', '#0f172a', '🔒', 'ล็อกข้อมูล', easePop);
-          drawHudCard(535, 285 + Math.sin(t * 3.5 + 1) * 6, 185, 88, '#4ade80', '#052e16', '✅', 'PDPA มาตรฐาน', easePop);
+          drawHudCard(185, 270 + Math.sin(t * 3.6) * 7, 175, 92, '#4ade80', '#052e16', '💊', 'ไม่แพ้ยา ✓', easePop);
+          drawHudCard(535, 270 + Math.sin(t * 3.6 + 1.4) * 7, 175, 92, '#facc15', '#0f172a', '💳', 'เบิกสิทธิ์ไว', easePop);
+          ctx.save();
+          ctx.translate(cx, 360 + Math.sin(t * 4.2) * 5);
+          ctx.scale(easePop, easePop);
+          ctx.fillStyle = '#09090b';
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 4;
+          roundRectPath(-175, -24, 350, 48, 24);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#e0f2fe';
+          ctx.font = '700 18px Prompt, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('✓ บัตรทอง  •  ✓ ประกันสังคม', 0, 1);
+          ctx.restore();
         } else {
-          drawHudCard(cx, 285 + Math.sin(t * 4.5) * 8, 320, 96, '#facc15', '#0f172a', '🚀', 'SMART HOSPITAL', easePop);
+          drawHudCard(cx, 250 + Math.sin(t * 3.8) * 7, 245, 98, '#facc15', '#0f172a', '🛡️', 'PDPA SAFE', easePop);
+          drawHudCard(165, 342 + Math.sin(t * 4.4 + 1) * 7, 150, 78, '#38bdf8', '#0f172a', '🔐', 'RBAC Key', easePop * 0.94);
+          drawHudCard(555, 342 + Math.sin(t * 4.4 + 2) * 7, 150, 78, '#4ade80', '#052e16', '📜', 'Audit Log', easePop * 0.94);
+          const sparkles = [
+            { x: 115, y: 225, c: '#facc15' },
+            { x: 605, y: 225, c: '#fb7185' },
+            { x: 255, y: 385, c: '#4ade80' },
+            { x: 465, y: 385, c: '#38bdf8' }
+          ];
+          sparkles.forEach((sp, i) => {
+            const sc = 0.7 + 0.5 * Math.abs(Math.sin(t * 5 + i));
+            ctx.save();
+            ctx.translate(sp.x, sp.y + Math.sin(t * 3 + i) * 10);
+            ctx.scale(sc, sc);
+            ctx.fillStyle = sp.c;
+            ctx.font = '800 28px Prompt, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('✦', 0, 0);
+            ctx.restore();
+          });
         }
+        ctx.restore();
+      }
+
+      function drawCharacter(cx, cy, mood, lip, t, themeKey) {
+        const bob = Math.sin(t * 4.5) * 8;
+        ctx.save();
+        ctx.translate(cx, cy + bob);
+
+        ctx.fillStyle = themeKey === 'cream' ? '#0ea5e9' : '#38bdf8';
+        ctx.strokeStyle = '#09090b';
+        ctx.lineWidth = 8;
+        roundRectPath(-95, 95, 190, 175, 48);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(0, 0, 108, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#09090b';
+        ctx.beginPath();
+        ctx.moveTo(-78, -68);
+        ctx.lineTo(-42, -124);
+        ctx.lineTo(-10, -96);
+        ctx.lineTo(14, -132);
+        ctx.lineTo(48, -96);
+        ctx.lineTo(80, -64);
+        ctx.closePath();
+        ctx.fill();
+
+        if (mood === 'hero' || mood === 'confident') {
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath();
+          ctx.arc(92, -72, 30, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#09090b';
+          ctx.font = '800 26px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('★', 92, -70);
+        }
+
+        ctx.fillStyle = '#09090b';
+        ctx.beginPath();
+        ctx.arc(-38, -8, 12, 0, Math.PI * 2);
+        ctx.arc(38, -8, 12, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (mood === 'panic' || mood === 'stressed') {
+          ctx.fillStyle = '#38bdf8';
+          ctx.beginPath();
+          ctx.arc(82, -12, 11, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (lip > 0.05) {
+          const openH = 8 + lip * 28;
+          ctx.fillStyle = '#be123c';
+          ctx.strokeStyle = '#09090b';
+          ctx.lineWidth = 5;
+          roundRectPath(-24, 34, 48, openH, 16);
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          ctx.strokeStyle = '#09090b';
+          ctx.lineWidth = 6;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          if (mood === 'panic' || mood === 'stressed') {
+            ctx.moveTo(-22, 48);
+            ctx.lineTo(22, 44);
+          } else {
+            ctx.arc(0, 34, 24, 0.15 * Math.PI, 0.85 * Math.PI);
+          }
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
+      function drawKineticSubtitle(phrase, elapsed, theme) {
+        if (!phrase) return;
+        const pop = Math.min(1, elapsed / 0.14);
+        const scale = 0.86 + 0.14 * pop;
+
+        ctx.save();
+        ctx.translate(W / 2, 1020);
+        ctx.scale(scale, scale);
+
+        ctx.fillStyle = theme.pillBg;
+        ctx.strokeStyle = theme.pillBorder;
+        ctx.lineWidth = 5;
+        roundRectPath(-315, -72, 630, 144, 28);
+        ctx.fill();
+        ctx.stroke();
+
+        const fullText = phrase.text || '';
+        const hi = phrase.highlight || '';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = '800 38px Prompt, sans-serif';
+
+        if (hi && fullText.includes(hi)) {
+          const idx = fullText.indexOf(hi);
+          const before = fullText.slice(0, idx);
+          const after = fullText.slice(idx + hi.length);
+          const wBefore = ctx.measureText(before).width;
+          const wHi = ctx.measureText(hi).width;
+          const wAfter = ctx.measureText(after).width;
+          let x = -(wBefore + wHi + wAfter) / 2;
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(before, x, 2);
+          x += wBefore;
+
+          ctx.fillStyle = phrase.color || '#facc15';
+          ctx.fillText(hi, x, 2);
+          x += wHi;
+
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(after, x, 2);
+        } else {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(fullText, 0, 2);
+        }
+
+        ctx.restore();
       }
 
       function renderFrame(t) {
@@ -637,458 +948,520 @@
         const localT = Math.max(0, t - scene.start);
         const theme = THEMES[scene.theme] || THEMES.dark;
 
+        if (isPlaying) {
+          if (lastTriggeredSceneId !== scene.id) {
+            lastTriggeredSceneId = scene.id;
+            shakeIntensity = 12;
+            playSfx(scene.sfx || 'pop');
+            syncSceneAudio(scene, localT);
+          }
+          const phrases = scene.phrases || [];
+          let activePhrase = phrases[0] || null;
+          let activePhraseIdx = 0;
+          for (let i = 0; i < phrases.length; i++) {
+            if (localT >= phrases[i].at) {
+              activePhrase = phrases[i];
+              activePhraseIdx = i;
+            }
+          }
+          const key = `${scene.id}:${activePhraseIdx}`;
+          if (activePhrase && lastTriggeredPhraseKey !== key) {
+            lastTriggeredPhraseKey = key;
+            if (activePhraseIdx > 0 && activePhrase.sfx) {
+              playSfx(activePhrase.sfx);
+            }
+          }
+        }
+
+        ctx.save();
+
+        shakeIntensity = Math.max(0, shakeIntensity - 0.9);
+        const zoom = 1 + Math.min(0.05, localT * 0.008) + Math.sin(t * 2.2) * 0.012;
+        const sx = (Math.random() - 0.5) * shakeIntensity;
+        const sy = (Math.random() - 0.5) * shakeIntensity;
+        ctx.translate(W / 2 + sx, H / 2 + sy);
+        ctx.scale(zoom, zoom);
+        ctx.translate(-W / 2, -H / 2);
+
         const grad = ctx.createLinearGradient(0, 0, 0, H);
         grad.addColorStop(0, theme.bgTop);
         grad.addColorStop(1, theme.bgBot);
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, W, H);
 
-        // Top HUD badge
-        ctx.fillStyle = theme.pillBg;
-        ctx.strokeStyle = theme.pillBorder;
-        ctx.lineWidth = 4;
-        roundRectPath(44, 48, W - 88, 72, 22);
+        ctx.save();
+        ctx.translate(W / 2, 560);
+        for (let i = 0; i < 24; i++) {
+          const angle = (i / 24) * Math.PI * 2 + t * 0.15;
+          ctx.rotate(angle);
+          ctx.fillStyle = theme.ray;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-14, -950);
+          ctx.lineTo(14, -950);
+          ctx.closePath();
+          ctx.fill();
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.translate(W / 2 + sx, H / 2 + sy);
+          ctx.scale(zoom, zoom);
+          ctx.translate(-W / 2, -H / 2);
+        }
+        ctx.restore();
+
+        ctx.fillStyle = 'rgba(9, 9, 11, 0.85)';
+        roundRectPath(36, 42, 180, 48, 24);
         ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = theme.pillBorder;
-        ctx.font = '800 28px Prompt, sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 22px Prompt, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(scene.tag, W / 2, 84);
+        ctx.fillText(`Scene ${index + 1} / ${project.scenes.length}`, 126, 66);
 
-        // Scene illustrations
+        ctx.fillStyle = '#facc15';
+        ctx.font = '800 30px Prompt, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(scene.tag, W / 2, 132);
+
         drawSceneIllustrations(scene, localT, t);
 
-        // Character & Lip-Sync mouth
-        const mouthOpen = computeLipSync(scene, localT);
-        const cx = W / 2;
-        const cy = 620 + Math.sin(t * 4) * 8;
-        ctx.fillStyle = '#fde68a';
-        ctx.strokeStyle = '#09090b';
-        ctx.lineWidth = 8;
-        ctx.beginPath();
-        ctx.arc(cx, cy, 148, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
+        const lip = computeLipSync(scene, localT);
+        drawCharacter(W / 2, 650, scene.mood, lip, t, scene.theme);
 
-        ctx.fillStyle = '#09090b';
-        ctx.beginPath();
-        ctx.arc(cx - 48, cy - 26, 15, 0, Math.PI * 2);
-        ctx.arc(cx + 48, cy - 26, 15, 0, Math.PI * 2);
-        ctx.fill();
-
-        const rx = 26 + mouthOpen * 20;
-        const ry = 6 + mouthOpen * 34;
-        ctx.fillStyle = '#e11d48';
-        ctx.beginPath();
-        ctx.ellipse(cx, cy + 54, rx, ry, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-
-        // Active phrase box
         const phrases = scene.phrases || [];
-        const phrase = [...phrases].reverse().find((p) => localT >= p.at) || phrases[0];
-        if (phrase) {
-          ctx.fillStyle = 'rgba(9, 9, 11, 0.88)';
-          ctx.strokeStyle = phrase.color || '#facc15';
-          ctx.lineWidth = 4;
-          roundRectPath(36, 865, W - 72, 130, 24);
-          ctx.fill();
-          ctx.stroke();
-          ctx.fillStyle = phrase.color || '#facc15';
-          ctx.font = '800 40px Prompt, sans-serif';
-          ctx.fillText(phrase.text, W / 2, 930);
+        let currentPhrase = phrases[0] || null;
+        for (let i = 0; i < phrases.length; i++) {
+          if (localT >= phrases[i].at) currentPhrase = phrases[i];
         }
+        drawKineticSubtitle(currentPhrase, currentPhrase ? localT - currentPhrase.at : localT, theme);
 
-        // Narration footer
-        ctx.fillStyle = scene.theme === 'cream' ? '#1c1917' : '#f4f4f5';
-        ctx.font = '600 28px Sarabun, sans-serif';
-        const words = (scene.narration || '').split(' ');
-        let line = '';
-        let y = 1060;
-        for (const word of words) {
-          const test = line ? `${line} ${word}` : word;
-          if (ctx.measureText(test).width > W - 88) {
-            ctx.fillText(line, W / 2, y);
-            line = word;
-            y += 42;
-          } else {
-            line = test;
-          }
-        }
-        if (line) ctx.fillText(line, W / 2, y);
+        const progress = Math.min(1, t / Math.max(0.01, project.totalDuration));
+        ctx.fillStyle = 'rgba(9,9,11,0.75)';
+        ctx.fillRect(0, H - 88, W, 88);
+        ctx.fillStyle = '#27272a';
+        roundRectPath(44, H - 62, W - 88, 14, 7);
+        ctx.fill();
+        ctx.fillStyle = '#facc15';
+        roundRectPath(44, H - 62, (W - 88) * progress, 14, 7);
+        ctx.fill();
 
-        document.getElementById('sceneIndicator').textContent = `Scene ${index + 1} / ${project.scenes.length} • ${scene.short}`;
-        document.getElementById('timeIndicator').textContent = `${t.toFixed(2).padStart(5, '0')} / ${project.totalDuration.toFixed(2)}s`;
-        document.getElementById('seekSlider').value = String(t);
+        ctx.fillStyle = '#e4e4e7';
+        ctx.font = '600 20px Prompt, sans-serif';
+        ctx.fillText(`HIS 2D Viral Studio • ${t.toFixed(2)} / ${project.totalDuration.toFixed(2)}s`, W / 2, H - 24);
 
-        // SFX triggers
-        if (isPlaying) {
-          if (lastTriggeredSceneId !== scene.id) {
-            lastTriggeredSceneId = scene.id;
-            if (scene.sfx) playSfx(scene.sfx);
-          }
-          if (phrase) {
-            const pKey = `${scene.id}_${phrase.at}`;
-            if (lastTriggeredPhraseKey !== pKey && localT >= phrase.at && localT < phrase.at + 0.35) {
-              lastTriggeredPhraseKey = pKey;
-              if (phrase.sfx) playSfx(phrase.sfx);
-            }
-          }
-        }
+        ctx.restore();
+
+        document.getElementById('sceneIndicator').textContent = `Scene ${index + 1} / ${project.scenes.length}`;
+        document.getElementById('timeIndicator').textContent = `${t.toFixed(2)} / ${project.totalDuration.toFixed(2)}s`;
+        const seek = document.getElementById('seekSlider');
+        if (document.activeElement !== seek) seek.value = String(t);
       }
 
-      function tick(ts) {
-        if (!isPlaying) return;
+      function loop(ts) {
         if (!lastFrameTs) lastFrameTs = ts;
-        const dt = Math.min(0.1, (ts - lastFrameTs) / 1000);
+        const rawDt = (ts - lastFrameTs) / 1000;
+        if (isRecording && rawDt < 1 / 31) {
+          requestAnimationFrame(loop);
+          return;
+        }
+        const dt = Math.min(0.1, rawDt);
         lastFrameTs = ts;
-        currentTime += dt;
 
-        if (currentTime >= project.totalDuration) {
-          currentTime = project.totalDuration;
-          renderFrame(currentTime);
-          stopPlayback();
-          if (isRecording && mediaRecorder && mediaRecorder.state !== 'inactive') {
-            mediaRecorder.stop();
+        if (isPlaying) {
+          currentTime += dt;
+          if (currentTime >= project.totalDuration) {
+            currentTime = 0;
+            isPlaying = false;
+            stopAllSceneAudio();
+            if (bgmEl) { bgmEl.pause(); bgmEl.currentTime = 0; }
+            document.getElementById('playBtn').textContent = '▶ เล่น';
+            if (isRecording) stopRecording();
           }
-          return;
         }
 
-        const { scene } = getSceneAtTime(currentTime);
-        syncSceneAudio(scene, Math.max(0, currentTime - scene.start));
         renderFrame(currentTime);
-        rafId = requestAnimationFrame(tick);
+        requestAnimationFrame(loop);
       }
 
-      async function startPlayback() {
-        await ensureAudioContext();
-        if (currentTime >= project.totalDuration) currentTime = 0;
-        isPlaying = true;
-        lastFrameTs = 0;
-        lastTriggeredSceneId = null;
-        lastTriggeredPhraseKey = '';
-        document.getElementById('playBtn').textContent = '⏸ พัก';
+      // =====================================================================
+      // 6. MediaRecorder Export (Canvas + Persistent Web Audio masterDest)
+      // =====================================================================
+      async function startRecording() {
+        try {
+          await ensureAudioContext();
+          const canvasStream = canvas.captureStream(30);
+          const audioTracks = masterDest ? masterDest.stream.getAudioTracks() : [];
+          const combined = new MediaStream([
+            ...canvasStream.getVideoTracks(),
+            ...audioTracks
+          ]);
 
-        if (bgmEl) {
-          attachBgmAudioNode(bgmEl);
-          try { bgmEl.play().catch(() => {}); } catch (_) {}
+          const mimeTypes = [
+            'video/webm;codecs=vp9,opus',
+            'video/webm;codecs=vp8,opus',
+            'video/webm',
+            'video/mp4'
+          ];
+          activeMimeType = mimeTypes.find((m) => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
+
+          recordedChunks = [];
+          mediaRecorder = new MediaRecorder(combined, activeMimeType ? { mimeType: activeMimeType } : undefined);
+          mediaRecorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+          };
+          mediaRecorder.onstop = () => {
+            const blob = new Blob(recordedChunks, { type: activeMimeType || 'video/webm' });
+            const ext = blob.type.includes('mp4') ? 'mp4' : 'webm';
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${(project.title || 'his_video').replace(/\s+/g, '_')}.${ext}`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+            showToast(`บันทึกวิดีโอเรียบร้อยแล้วครับ (${audioTracks.length} แทร็กเสียง)`);
+          };
+
+          mediaRecorder.start(250);
+          isRecording = true;
+          currentTime = 0;
+          lastTriggeredSceneId = null;
+          lastTriggeredPhraseKey = '';
+          isPlaying = true;
+          if (bgmEl) {
+            bgmEl.currentTime = 0;
+            bgmEl.play().catch(() => {});
+          }
+          document.getElementById('playBtn').textContent = '⏸ พัก';
+          document.getElementById('recordBtn').textContent = '⏹ หยุดบันทึก';
+          document.getElementById('statusBadge').textContent = `กำลังบันทึก (${audioTracks.length} เสียง)`;
+          showToast(`เริ่มบันทึกวิดีโอ 9:16 พร้อมเสียง (${audioTracks.length} แทร็ก) แล้วครับ`);
+        } catch (err) {
+          showToast('เบราว์เซอร์นี้ไม่รองรับการบันทึกวิดีโอแบบผสมเสียง: ' + err.message, 'error');
         }
-        const { scene } = getSceneAtTime(currentTime);
-        await syncSceneAudio(scene, Math.max(0, currentTime - scene.start));
-        rafId = requestAnimationFrame(tick);
       }
 
-      function stopPlayback() {
+      function stopRecording() {
+        isRecording = false;
         isPlaying = false;
-        document.getElementById('playBtn').textContent = '▶ เล่น';
-        if (rafId) cancelAnimationFrame(rafId);
         stopAllSceneAudio();
-        if (bgmEl) { try { bgmEl.pause(); } catch (_) {} }
-        renderFrame(currentTime);
-      }
-
-      function pickMimeType() {
-        const list = [
-          'video/webm;codecs=vp9,opus',
-          'video/webm;codecs=vp8,opus',
-          'video/webm',
-          'video/mp4'
-        ];
-        return list.find((m) => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
-      }
-
-      async function toggleRecording() {
-        if (isRecording && mediaRecorder && mediaRecorder.state !== 'inactive') {
+        if (bgmEl) bgmEl.pause();
+        document.getElementById('playBtn').textContent = '▶ เล่น';
+        document.getElementById('recordBtn').textContent = '⏺ บันทึกวิดีโอ';
+        document.getElementById('statusBadge').textContent = 'พร้อมใช้งาน';
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
           mediaRecorder.stop();
-          return;
         }
-        await ensureAudioContext();
-        const fps = 30;
-        const canvasStream = canvas.captureStream(fps);
-        const audioTracks = masterDest ? masterDest.stream.getAudioTracks() : [];
-        const combinedStream = new MediaStream([
-          ...canvasStream.getVideoTracks(),
-          ...audioTracks
-        ]);
-
-        activeMimeType = pickMimeType();
-        recordedChunks = [];
-        mediaRecorder = new MediaRecorder(combinedStream, activeMimeType ? { mimeType: activeMimeType } : undefined);
-
-        mediaRecorder.ondataavailable = (e) => {
-          if (e.data && e.data.size > 0) recordedChunks.push(e.data);
-        };
-        mediaRecorder.onstop = () => {
-          isRecording = false;
-          const btn = document.getElementById('recordBtn');
-          btn.textContent = '⏺ บันทึกวิดีโอ';
-          btn.className = 'rounded-xl bg-rose-500 px-3 py-2 text-xs font-extrabold text-white hover:bg-rose-400';
-          document.getElementById('statusBadge').textContent = 'พร้อมใช้งาน';
-
-          const blob = new Blob(recordedChunks, { type: activeMimeType || 'video/webm' });
-          const ext = blob.type.includes('mp4') ? 'mp4' : 'webm';
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `${(project.title || 'his-studio').replace(/\s+/g, '_')}.${ext}`;
-          a.click();
-          setTimeout(() => URL.revokeObjectURL(url), 4000);
-          showToast(`บันทึกเสร็จแล้ว! ดาวน์โหลด ${a.download} (รวมเสียง ${audioTracks.length} แทร็ก)`);
-        };
-
-        currentTime = 0;
-        isRecording = true;
-        const btn = document.getElementById('recordBtn');
-        btn.textContent = '⏹ จบและโหลด';
-        btn.className = 'rounded-xl bg-amber-400 px-3 py-2 text-xs font-extrabold text-zinc-950 hover:bg-amber-300';
-        document.getElementById('statusBadge').textContent = `กำลังอัด (${audioTracks.length} เสียง)`;
-        mediaRecorder.start(250);
-        showToast(`เริ่มบันทึกวิดีโอพร้อมเสียง (${audioTracks.length} แทร็ก) — รอจนจบไทม์ไลน์หรือกดจบและโหลด`);
-        await startPlayback();
       }
 
-      // UI Builders
-      function updateAudioFitBadge() {
-        const count = project.scenes.filter((s) => Boolean(sceneAudioEls[s.id])).length;
+      // =====================================================================
+      // 7. UI Rendering, Local Library & JSON Import/Export
+      // =====================================================================
+      function updateAutoFitCount() {
+        const count = Object.keys(sceneAudioEls).length;
         document.getElementById('audioFitCount').textContent = `Auto-Fit ${count}/${project.scenes.length}`;
       }
 
-      function buildSceneAudioGrid() {
+      function renderSceneAudioGrid() {
         const grid = document.getElementById('sceneAudioGrid');
         grid.innerHTML = '';
-        project.scenes.forEach((sc) => {
+        project.scenes.forEach((sc, idx) => {
+          const hasAudio = Boolean(sceneAudioEls[sc.id]);
           const card = document.createElement('div');
-          card.className = 'rounded-xl border border-zinc-800 bg-zinc-950/70 p-2.5';
-          const title = document.createElement('div');
-          title.className = 'mb-1.5 flex items-center justify-between text-[11px]';
-          title.innerHTML = `<span class="font-bold text-zinc-200">S${sc.id} • ${sc.short}</span><span id="fitTag_${sc.id}" class="text-zinc-500">${sceneAudioEls[sc.id] ? 'พร้อม' : 'ยังไม่แนบ'}</span>`;
-
-          const input = document.createElement('input');
-          input.type = 'file';
-          input.accept = 'audio/*';
-          input.className = 'block w-full text-[10px] text-zinc-400';
-          input.onchange = async (e) => {
-            const file = e.target.files?.[0];
+          card.className = 'flex items-center justify-between gap-2 rounded-xl border border-zinc-800 bg-zinc-950/80 px-3 py-2';
+          card.innerHTML = `
+            <div class="min-w-0">
+              <div class="truncate font-bold text-zinc-100">S${idx + 1}: ${sc.short}</div>
+              <div class="text-[11px] text-zinc-400">${sc.start.toFixed(1)}s – ${sc.end.toFixed(1)}s ${hasAudio ? '• ✅ Fit' : ''}</div>
+            </div>
+            <label class="btn-guard cursor-pointer rounded-lg border border-zinc-700 bg-zinc-800 px-2.5 py-1 text-[11px] font-semibold text-amber-300 hover:bg-zinc-700">
+              ${hasAudio ? 'เปลี่ยน' : 'อัปโหลด'}
+              <input type="file" accept="audio/*" class="hidden" data-scene-id="${sc.id}" />
+            </label>
+          `;
+          const input = card.querySelector('input[type="file"]');
+          input.addEventListener('change', async (e) => {
+            const file = e.target.files && e.target.files[0];
             if (!file) return;
-            await ensureAudioContext();
-            if (sceneAudioUrls[sc.id]) URL.revokeObjectURL(sceneAudioUrls[sc.id]);
-            const url = URL.createObjectURL(file);
-            sceneAudioUrls[sc.id] = url;
-            let el = sceneAudioEls[sc.id];
-            if (!el) {
-              el = new Audio();
-              el.preload = 'auto';
-              sceneAudioEls[sc.id] = el;
-            }
-            el.src = url;
-            attachSceneAudioNode(sc.id, el);
-            el.onloadedmetadata = () => {
-              const dur = Number(el.duration || 0);
-              if (dur > 0.5) {
-                sc.duration = Number(dur.toFixed(2));
-                recalculateTimeline();
-                renderScriptList();
-              }
-              document.getElementById(`fitTag_${sc.id}`).textContent = `${dur.toFixed(1)}s`;
-              updateAudioFitBadge();
-              showToast(`แนบเสียง S${sc.id} (${file.name}) และ Auto-Fit แล้ว`);
-            };
-          };
-          card.append(title, input);
+            await attachSceneAudio(sc.id, file);
+          });
           grid.appendChild(card);
         });
-        updateAudioFitBadge();
+        updateAutoFitCount();
+      }
+
+      async function attachSceneAudio(sceneId, file) {
+        await ensureAudioContext();
+        if (sceneAudioEls[sceneId]) {
+          try { sceneAudioEls[sceneId].pause(); } catch (_) {}
+        }
+        if (sceneAudioUrls[sceneId]) URL.revokeObjectURL(sceneAudioUrls[sceneId]);
+        const url = URL.createObjectURL(file);
+        sceneAudioUrls[sceneId] = url;
+
+        const audio = new Audio(url);
+        audio.preload = 'metadata';
+
+        const source = audioCtx.createMediaElementSource(audio);
+        const analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 512;
+        const dataArray = new Uint8Array(analyser.fftSize);
+        source.connect(analyser);
+        analyser.connect(audioCtx.destination);
+        analyser.connect(masterDest);
+
+        sceneAudioEls[sceneId] = audio;
+        sceneAnalysers[sceneId] = { analyser, dataArray };
+
+        audio.addEventListener('loadedmetadata', () => {
+          const sc = project.scenes.find((s) => s.id === sceneId);
+          if (sc && Number.isFinite(audio.duration) && audio.duration > 0) {
+            sc.duration = Number((audio.duration + 0.35).toFixed(2));
+            recalculateTimeline();
+            renderSceneAudioGrid();
+            renderScriptList();
+            showToast(`Auto-Fit S${sceneId} เป็น ${sc.duration.toFixed(2)}s ตามไฟล์เสียงแล้วครับ`);
+          }
+        });
       }
 
       function renderScriptList() {
-        const list = document.getElementById('scriptList');
-        list.innerHTML = '';
-        project.scenes.forEach((sc) => {
-          const item = document.createElement('div');
-          item.className = 'cursor-pointer rounded-xl border border-zinc-800 bg-zinc-950/70 p-3 hover:border-amber-400/60';
-          item.innerHTML = `
+        const container = document.getElementById('scriptList');
+        container.innerHTML = '';
+        project.scenes.forEach((sc, idx) => {
+          const div = document.createElement('div');
+          div.className = 'rounded-xl border border-zinc-800 bg-zinc-950/70 p-3';
+          div.innerHTML = `
             <div class="mb-1 flex items-center justify-between">
-              <span class="font-bold text-amber-300">S${sc.id}: ${sc.tag}</span>
-              <span class="font-mono text-[11px] text-zinc-400">${sc.start.toFixed(2)}s – ${sc.end.toFixed(2)}s</span>
+              <span class="font-bold text-amber-300">S${idx + 1} • ${sc.tag}</span>
+              <span class="font-mono text-[11px] text-zinc-400">${sc.start.toFixed(2)}–${sc.end.toFixed(2)}s</span>
             </div>
-            <div class="text-zinc-200">${sc.narration}</div>
+            <p class="text-zinc-200">${sc.narration}</p>
           `;
-          item.onclick = () => {
-            stopPlayback();
-            currentTime = sc.start;
-            renderFrame(currentTime);
-          };
-          list.appendChild(item);
+          container.appendChild(div);
         });
+      }
+
+      function getSavedLibrary() {
+        try {
+          return JSON.parse(localStorage.getItem(LIBRARY_KEY) || '[]');
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function setSavedLibrary(list) {
+        localStorage.setItem(LIBRARY_KEY, JSON.stringify(list));
       }
 
       function renderLibrary() {
-        const list = document.getElementById('libraryList');
-        const items = JSON.parse(localStorage.getItem(LIBRARY_KEY) || '[]');
-        list.innerHTML = '';
+        const listEl = document.getElementById('libraryList');
+        const items = getSavedLibrary();
         if (!items.length) {
-          list.innerHTML = '<div class="text-zinc-500">ยังไม่มีโปรเจกต์ที่บันทึกในเครื่อง</div>';
+          listEl.innerHTML = '<div class="rounded-xl border border-dashed border-zinc-800 p-3 text-zinc-400">ยังไม่มีโปรเจกต์ที่บันทึกไว้ กด "Save โปรเจกต์" เพื่อเก็บเวอร์ชันเก่าไม่ให้หาย</div>';
           return;
         }
+        listEl.innerHTML = '';
         items.forEach((item, idx) => {
           const row = document.createElement('div');
-          row.className = 'flex items-center justify-between gap-2 rounded-xl border border-zinc-800 bg-zinc-950/70 px-3 py-2';
-          const dateStr = item.updatedAt ? new Date(item.updatedAt).toLocaleString('th-TH') : '';
-          row.innerHTML = `<div class="min-w-0"><div class="truncate font-bold text-white">${item.title}</div><div class="text-[11px] text-zinc-400">${Number(item.totalDuration || 0).toFixed(2)}s • ${dateStr}</div></div>`;
-
-          const actions = document.createElement('div');
-          actions.className = 'flex shrink-0 gap-1.5';
-
-          const loadBtn = document.createElement('button');
-          loadBtn.type = 'button';
-          loadBtn.className = 'rounded-lg bg-sky-500 px-3 py-1.5 font-bold text-zinc-950 hover:bg-sky-400';
-          loadBtn.textContent = 'โหลด';
-          loadBtn.onclick = () => {
-            stopPlayback();
-            project = structuredClone(item);
-            recalculateTimeline();
-            document.getElementById('projectTitleInput').value = project.title || 'His';
-            document.getElementById('bgmVolume').value = String(project.bgmVolume ?? 20);
-            document.getElementById('bgmVolValue').textContent = `${project.bgmVolume ?? 20}%`;
-            if (bgmGain) bgmGain.gain.value = (project.bgmVolume ?? 20) / 100;
-            currentTime = 0;
-            buildSceneAudioGrid();
-            renderScriptList();
-            renderFrame(0);
-            showToast(`โหลดโปรเจกต์ "${project.title}" สำเร็จ`);
-          };
-
-          const delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.className = 'rounded-lg border border-rose-500/40 bg-rose-950/50 px-2.5 py-1.5 font-semibold text-rose-200 hover:bg-rose-900/60';
-          delBtn.textContent = 'ลบ';
-          delBtn.onclick = () => {
-            items.splice(idx, 1);
-            localStorage.setItem(LIBRARY_KEY, JSON.stringify(items));
+          row.className = 'flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-800 bg-zinc-950/80 px-3 py-2';
+          const dateStr = item.savedAt ? new Date(item.savedAt).toLocaleString('th-TH') : '';
+          row.innerHTML = `
+            <div class="min-w-0">
+              <div class="truncate font-bold text-white">${item.title || 'Untitled'}</div>
+              <div class="text-[11px] text-zinc-400">${(item.totalDuration || 0).toFixed(2)}s • ${dateStr}</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" class="load-item rounded-lg bg-sky-500 px-2.5 py-1 text-[11px] font-bold text-zinc-950 hover:bg-sky-400">โหลด</button>
+              <button type="button" class="del-item rounded-lg border border-rose-500/40 bg-rose-500/10 px-2.5 py-1 text-[11px] font-semibold text-rose-300 hover:bg-rose-500/20">ลบ</button>
+            </div>
+          `;
+          row.querySelector('.load-item').addEventListener('click', () => {
+            applyProjectData(item.data);
+            showToast(`โหลดโปรเจกต์ "${item.title}" แล้วครับ`);
+          });
+          row.querySelector('.del-item').addEventListener('click', () => {
+            const next = items.filter((_, i) => i !== idx);
+            setSavedLibrary(next);
             renderLibrary();
-          };
-
-          actions.append(loadBtn, delBtn);
-          row.appendChild(actions);
-          list.appendChild(row);
+            showToast('ลบโปรเจกต์ออกจากคลังแล้วครับ');
+          });
+          listEl.appendChild(row);
         });
       }
 
-      // Event Bindings
-      document.getElementById('playBtn').onclick = () => (isPlaying ? stopPlayback() : startPlayback());
-      document.getElementById('stopBtn').onclick = () => { stopPlayback(); currentTime = 0; renderFrame(0); };
-      document.getElementById('recordBtn').onclick = toggleRecording;
-      document.getElementById('seekSlider').oninput = (e) => {
-        stopPlayback();
-        currentTime = Number(e.target.value);
-        renderFrame(currentTime);
-      };
-      document.getElementById('sfxToggleBtn').onclick = (e) => {
-        sfxEnabled = !sfxEnabled;
-        e.currentTarget.textContent = sfxEnabled ? '🔊 SFX: เปิด' : '🔇 SFX: ปิด';
-      };
-      document.querySelectorAll('.sfx-test').forEach((btn) => {
-        btn.onclick = async () => { await ensureAudioContext(); playSfx(btn.dataset.sfx); };
-      });
-      document.getElementById('lipSensitivity').oninput = (e) => {
-        project.lipSyncThreshold = Number(e.target.value);
+      function applyProjectData(raw) {
+        if (!raw || !Array.isArray(raw.scenes) || !raw.scenes.length) {
+          throw new Error('โครงสร้าง JSON ไม่ถูกต้อง (ต้องมี scenes)');
+        }
+        project = structuredClone(raw);
+        project.title = raw.title || 'HIS Project';
+        project.lipSyncThreshold = Number(raw.lipSyncThreshold ?? 0.015);
+        project.bgmVolume = Number(raw.bgmVolume ?? 20);
+
+        project.scenes.forEach((sc, i) => {
+          sc.id = sc.id ?? i + 1;
+          sc.duration = Number((sc.end - sc.start) > 0 ? (sc.end - sc.start) : (sc.defaultDuration || 8));
+        });
+        recalculateTimeline();
+
+        document.getElementById('projectTitleInput').value = project.title;
+        document.getElementById('lipSensitivity').value = String(project.lipSyncThreshold);
         document.getElementById('lipSensValue').textContent = project.lipSyncThreshold.toFixed(3);
-      };
-      document.getElementById('bgmVolume').oninput = (e) => {
-        project.bgmVolume = Number(e.target.value);
+        document.getElementById('bgmVolume').value = String(project.bgmVolume);
         document.getElementById('bgmVolValue').textContent = `${project.bgmVolume}%`;
         if (bgmGain) bgmGain.gain.value = project.bgmVolume / 100;
-      };
-      document.getElementById('bgmInput').onchange = async (e) => {
-        const file = e.target.files?.[0];
+
+        currentTime = 0;
+        lastTriggeredSceneId = null;
+        lastTriggeredPhraseKey = '';
+        renderSceneAudioGrid();
+        renderScriptList();
+        renderFrame(0);
+      }
+
+      // =====================================================================
+      // 8. Event Listeners & Init
+      // =====================================================================
+      document.getElementById('playBtn').addEventListener('click', async () => {
+        await ensureAudioContext();
+        isPlaying = !isPlaying;
+        if (isPlaying) {
+          lastTriggeredSceneId = null;
+          lastTriggeredPhraseKey = '';
+          if (bgmEl) bgmEl.play().catch(() => {});
+          document.getElementById('playBtn').textContent = '⏸ พัก';
+        } else {
+          stopAllSceneAudio();
+          if (bgmEl) bgmEl.pause();
+          document.getElementById('playBtn').textContent = '▶ เล่น';
+        }
+      });
+
+      document.getElementById('stopBtn').addEventListener('click', () => {
+        isPlaying = false;
+        currentTime = 0;
+        lastTriggeredSceneId = null;
+        lastTriggeredPhraseKey = '';
+        stopAllSceneAudio();
+        if (bgmEl) {
+          bgmEl.pause();
+          bgmEl.currentTime = 0;
+        }
+        document.getElementById('playBtn').textContent = '▶ เล่น';
+        renderFrame(0);
+      });
+
+      document.getElementById('recordBtn').addEventListener('click', async () => {
+        if (isRecording) stopRecording();
+        else await startRecording();
+      });
+
+      document.getElementById('sfxToggleBtn').addEventListener('click', (e) => {
+        sfxEnabled = !sfxEnabled;
+        e.currentTarget.textContent = sfxEnabled ? '🔊 SFX: เปิด' : '🔇 SFX: ปิด';
+      });
+
+      document.querySelectorAll('.sfx-test').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          await ensureAudioContext();
+          playSfx(btn.dataset.sfx);
+        });
+      });
+
+      document.getElementById('seekSlider').addEventListener('input', (e) => {
+        currentTime = Number(e.target.value) || 0;
+        lastTriggeredSceneId = null;
+        lastTriggeredPhraseKey = '';
+        renderFrame(currentTime);
+      });
+
+      document.getElementById('lipSensitivity').addEventListener('input', (e) => {
+        const val = Number(e.target.value);
+        project.lipSyncThreshold = val;
+        document.getElementById('lipSensValue').textContent = val.toFixed(3);
+      });
+
+      document.getElementById('bgmVolume').addEventListener('input', (e) => {
+        const val = Number(e.target.value);
+        project.bgmVolume = val;
+        document.getElementById('bgmVolValue').textContent = `${val}%`;
+        if (bgmGain) bgmGain.gain.value = val / 100;
+      });
+
+      document.getElementById('bgmInput').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
         if (!file) return;
         await ensureAudioContext();
+        if (bgmEl) { try { bgmEl.pause(); } catch (_) {} }
         if (bgmUrl) URL.revokeObjectURL(bgmUrl);
         bgmUrl = URL.createObjectURL(file);
-        if (!bgmEl) {
-          bgmEl = new Audio();
-          bgmEl.loop = true;
-          bgmEl.preload = 'auto';
-        }
-        bgmEl.src = bgmUrl;
-        attachBgmAudioNode(bgmEl);
-        showToast(`โหลด BGM "${file.name}" สำเร็จ`);
-      };
-      document.getElementById('saveProjectBtn').onclick = () => {
-        project.title = document.getElementById('projectTitleInput').value.trim() || 'His';
+        bgmEl = new Audio(bgmUrl);
+        bgmEl.loop = true;
+        const src = audioCtx.createMediaElementSource(bgmEl);
+        src.connect(bgmGain);
+        showToast(`แนบเพลงพื้นหลัง (BGM): ${file.name} แล้วครับ`);
+      });
+
+      document.getElementById('saveProjectBtn').addEventListener('click', () => {
+        const title = (document.getElementById('projectTitleInput').value || project.title || 'Untitled').trim();
+        project.title = title;
         project.updatedAt = Date.now();
-        recalculateTimeline();
-        const items = JSON.parse(localStorage.getItem(LIBRARY_KEY) || '[]');
-        const idx = items.findIndex((x) => x.title === project.title);
-        if (idx >= 0) items[idx] = structuredClone(project);
-        else items.unshift(structuredClone(project));
-        localStorage.setItem(LIBRARY_KEY, JSON.stringify(items));
+        const list = getSavedLibrary();
+        list.unshift({
+          title,
+          totalDuration: project.totalDuration,
+          savedAt: Date.now(),
+          data: structuredClone(project)
+        });
+        setSavedLibrary(list.slice(0, 25));
         renderLibrary();
-        showToast(`บันทึก "${project.title}" ลง Local Library แล้ว`);
-      };
-      document.getElementById('exportJsonBtn').onclick = () => {
-        project.title = document.getElementById('projectTitleInput').value.trim() || 'His';
+        showToast(`บันทึก "${title}" ลงคลังในเครื่องเรียบร้อยแล้วครับ`);
+      });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(project, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `${project.title}.json`;
+        a.download = `${(project.title || 'His').replace(/\s+/g, '_')}.json`;
         a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 2500);
-        showToast(`ดาวน์โหลด ${a.download} แล้ว`);
-      };
-      const importJsonInput = document.getElementById('importJsonInput');
-      importJsonInput.onchange = async (e) => {
-        const file = e.target.files?.[0];
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      });
+
+      document.getElementById('importJsonInput').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
         if (!file) return;
         try {
-          const data = JSON.parse(await file.text());
-          if (!Array.isArray(data.scenes)) throw new Error('ไม่พบ scenes');
-          stopPlayback();
-          project = data;
-          recalculateTimeline();
-          document.getElementById('projectTitleInput').value = project.title || 'His';
-          currentTime = 0;
-          buildSceneAudioGrid();
-          renderScriptList();
-          renderFrame(0);
-          showToast(`นำเข้า ${file.name} สำเร็จ`);
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          applyProjectData(parsed);
+          showToast(`นำเข้า ${file.name} สำเร็จแล้วครับ`);
         } catch (err) {
-          showToast(`นำเข้า JSON ไม่สำเร็จ: ${err.message}`, 'error');
+          showToast('นำเข้า JSON ไม่สำเร็จ: ' + err.message, 'error');
         }
-      };
-      document.getElementById('loadPresetBtn').onclick = async () => {
+      });
+
+      document.getElementById('loadPresetBtn').addEventListener('click', async () => {
         try {
           const res = await fetch('./presets/His.json', { cache: 'no-store' });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
-          stopPlayback();
-          project = data;
-          recalculateTimeline();
-          document.getElementById('projectTitleInput').value = project.title || 'His';
-          currentTime = 0;
-          buildSceneAudioGrid();
-          renderScriptList();
-          renderFrame(0);
-          showToast('โหลด ./presets/His.json สำเร็จ');
-        } catch (_) {
-          showToast('ไม่พบ ./presets/His.json ใน repo — ใช้โปรเจกต์ His ในตัวแทนได้', 'error');
+          applyProjectData(data);
+          showToast('โหลด ./presets/His.json สำเร็จแล้วครับ');
+        } catch (err) {
+          showToast('ไม่พบ ./presets/His.json บนเซิร์ฟเวอร์ (ใช้ปุ่ม Import JSON แทนได้ครับ)', 'error');
         }
-      };
-      document.getElementById('copyScriptBtn').onclick = (e) => {
+      });
+
+      document.getElementById('copyScriptBtn').addEventListener('click', (e) => {
         e.stopPropagation();
-        const text = project.scenes.map((s) => `S${s.id} (${s.short}): ${s.narration}`).join('\n');
-        navigator.clipboard?.writeText(text).then(() => showToast('คัดลอกสคริปต์แล้ว'));
-      };
+        const text = project.scenes.map((s, i) => `S${i + 1} (${s.short}): ${s.narration}`).join('\n');
+        navigator.clipboard?.writeText(text).then(() => showToast('คัดลอกสคริปต์ทั้ง 7 ซีนแล้วครับ'));
+      });
 
       // Boot
-      document.getElementById('projectTitleInput').value = project.title;
-      recalculateTimeline();
-      buildSceneAudioGrid();
+      applyProjectData(DEFAULT_PROJECT);
       renderLibrary();
-      renderScriptList();
-      renderFrame(0);
+      requestAnimationFrame(loop);
     })();
   </script>
 </body>
