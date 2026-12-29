@@ -22,7 +22,6 @@
       margin: 0;
       overflow-x: hidden;
     }
-    /* Strict icon & button sizing guards to prevent mobile WebView overflow */
     svg {
       width: 18px;
       height: 18px;
@@ -79,7 +78,7 @@
       </div>
     </header>
 
-    <!-- Toast / Message Box (never alert) -->
+    <!-- Toast / Message Box -->
     <div id="toastBox" class="mb-4 hidden rounded-xl border border-sky-500/40 bg-sky-950/60 px-4 py-2.5 text-xs font-medium text-sky-100"></div>
 
     <!-- Main Grid -->
@@ -224,9 +223,6 @@
     (() => {
       'use strict';
 
-      // =====================================================================
-      // 1. Default Preloaded 7-Scene HIS Project (matches His.json 58.41s)
-      // =====================================================================
       const DEFAULT_PROJECT = {
         title: 'His',
         updatedAt: 1798544600720,
@@ -235,15 +231,8 @@
         bgmVolume: 20,
         scenes: [
           {
-            id: 1,
-            short: 'HOOK',
-            tag: 'HOOK • ปัญหาที่ทุกคนเจอ!',
-            start: 0,
-            end: 7.88,
-            defaultDuration: 9,
-            theme: 'purple',
-            sfx: 'alert',
-            mood: 'panic',
+            id: 1, short: 'HOOK', tag: 'HOOK • ปัญหาที่ทุกคนเจอ!', start: 0, end: 7.88, defaultDuration: 9,
+            theme: 'purple', sfx: 'alert', mood: 'panic',
             narration: 'ไปหาหมอแค่ปวดหัว แต่ทำไมรอคิวตั้ง 3 ชั่วโมง!? เคยสงสัยไหมว่าข้างหลังมันเกิดอะไรขึ้น!',
             phrases: [
               { at: 0, text: 'ไปหาหมอแค่ปวดหัว...', highlight: 'ปวดหัว', color: '#facc15', sfx: 'pop' },
@@ -252,15 +241,8 @@
             ]
           },
           {
-            id: 2,
-            short: 'ยุคเก่า',
-            tag: 'OLD SYSTEM • ยุคกระดาษ',
-            start: 7.88,
-            end: 16.16,
-            defaultDuration: 10,
-            theme: 'cream',
-            sfx: 'whoosh',
-            mood: 'stressed',
+            id: 2, short: 'ยุคเก่า', tag: 'OLD SYSTEM • ยุคกระดาษ', start: 7.88, end: 16.16, defaultDuration: 10,
+            theme: 'cream', sfx: 'whoosh', mood: 'stressed',
             narration: 'เอกสารกระดาษกองเป็นภูเขา ลายมือหมออ่านไม่ออก แถมแต่ละแผนกไม่คุยกัน ข้อมูลหายซ้ำซ้อน!',
             phrases: [
               { at: 0, text: 'เอกสารกระดาษกองโต!', highlight: 'กองโต!', color: '#f97316', sfx: 'pop' },
@@ -269,15 +251,8 @@
             ]
           },
           {
-            id: 3,
-            short: 'HIS',
-            tag: 'HERO • HIS โผล่แล้ว!',
-            start: 16.16,
-            end: 24.44,
-            defaultDuration: 11,
-            theme: 'bright',
-            sfx: 'ding',
-            mood: 'hero',
+            id: 3, short: 'HIS', tag: 'HERO • HIS โผล่แล้ว!', start: 16.16, end: 24.44, defaultDuration: 11,
+            theme: 'bright', sfx: 'ding', mood: 'hero',
             narration: 'และนี่คือพระเอกของเรา! HIS หรือ Hospital Information System ที่รวมทุกอย่างไว้ในที่เดียว!',
             phrases: [
               { at: 0, text: 'พระเอกโผล่แล้ว: HIS!', highlight: 'HIS!', color: '#facc15', sfx: 'ding' },
@@ -286,15 +261,8 @@
             ]
           },
           {
-            id: 4,
-            short: 'Queue',
-            tag: 'SPEED • เร็วขึ้น 10 เท่า',
-            start: 24.44,
-            end: 33.97,
-            defaultDuration: 11,
-            theme: 'dark',
-            sfx: 'pop',
-            mood: 'happy',
+            id: 4, short: 'Queue', tag: 'SPEED • เร็วขึ้น 10 เท่า', start: 24.44, end: 33.97, defaultDuration: 11,
+            theme: 'dark', sfx: 'pop', mood: 'happy',
             narration: 'ด้วย EHR รู้ประวัติแพ้ยาใน 1 วินาที แถมมี Smart Queue จัดคิวอัจฉริยะ ไม่ต้องนั่งรอแบบงง ๆ!',
             phrases: [
               { at: 0, text: 'EHR: รู้ประวัติแพ้ยาใน 1 วิ!', highlight: '1 วิ!', color: '#4ade80', sfx: 'ding' },
@@ -303,15 +271,8 @@
             ]
           },
           {
-            id: 5,
-            short: 'CPOE',
-            tag: 'REALTIME • วิ่งไวสุด!',
-            start: 33.97,
-            end: 42.19,
-            defaultDuration: 11,
-            theme: 'purple',
-            sfx: 'whoosh',
-            mood: 'excited',
+            id: 5, short: 'CPOE', tag: 'REALTIME • วิ่งไวสุด!', start: 33.97, end: 42.19, defaultDuration: 11,
+            theme: 'purple', sfx: 'whoosh', mood: 'excited',
             narration: 'หมอสั่งยาออนไลน์ด้วย CPOE ผลแล็บเด้งตรงเข้าจอ แถมห้องยาเช็กยาตีกันให้อัตโนมัติ!',
             phrases: [
               { at: 0, text: 'หมอสั่งยาออนไลน์ CPOE', highlight: 'CPOE', color: '#facc15', sfx: 'pop' },
@@ -320,15 +281,8 @@
             ]
           },
           {
-            id: 6,
-            short: 'PDPA',
-            tag: 'SECURITY • ปลอดภัยสุดๆ',
-            start: 42.19,
-            end: 50.26,
-            defaultDuration: 10,
-            theme: 'dark',
-            sfx: 'ding',
-            mood: 'confident',
+            id: 6, short: 'PDPA', tag: 'SECURITY • ปลอดภัยสุดๆ', start: 42.19, end: 50.26, defaultDuration: 10,
+            theme: 'dark', sfx: 'ding', mood: 'confident',
             narration: 'คิดเงินแม่นยำ เบิกสิทธิ์ไว แถมล็อกข้อมูลผู้ป่วยแน่นหนาด้วยมาตรฐานความปลอดภัย PDPA!',
             phrases: [
               { at: 0, text: 'คิดเงินแม่น เบิกสิทธิ์ไว!', highlight: 'เบิกสิทธิ์ไว!', color: '#facc15', sfx: 'pop' },
@@ -337,15 +291,8 @@
             ]
           },
           {
-            id: 7,
-            short: 'สรุป',
-            tag: 'SUMMARY • SMART HOSPITAL',
-            start: 50.26,
-            end: 58.41,
-            defaultDuration: 10,
-            theme: 'bright',
-            sfx: 'ding',
-            mood: 'hero',
+            id: 7, short: 'สรุป', tag: 'SUMMARY • SMART HOSPITAL', start: 50.26, end: 58.41, defaultDuration: 10,
+            theme: 'bright', sfx: 'ding', mood: 'hero',
             narration: 'นี่แหละเบื้องหลังที่ทำให้โรงพยาบาลยุคใหม่ เร็ว ปลอดภัย และไม่พลาด! ก้าวสู่ Smart Hospital!',
             phrases: [
               { at: 0, text: 'เบื้องหลังโรงพยาบาลยุคใหม่', highlight: 'ยุคใหม่', color: '#facc15', sfx: 'pop' },
@@ -364,9 +311,6 @@
         dark:   { bgTop: '#0f172a', bgBot: '#020617', ray: 'rgba(74, 222, 128, 0.14)',  pillBg: '#09090b', pillBorder: '#4ade80' }
       };
 
-      // =====================================================================
-      // 2. Application State & Audio Engine
-      // =====================================================================
       const canvas = document.getElementById('studioCanvas');
       const ctx = canvas.getContext('2d');
       const W = canvas.width;
@@ -381,7 +325,6 @@
       let lastTriggeredPhraseKey = '';
       let shakeIntensity = 0;
 
-      // Audio objects (persistent masterDest so all tracks always route into MediaRecorder)
       let audioCtx = null;
       let masterDest = null;
       let sceneAudioEls = {};
@@ -393,7 +336,6 @@
       let bgmUrl = null;
       let bgmGain = null;
 
-      // Recorder
       let mediaRecorder = null;
       let recordedChunks = [];
       let isRecording = false;
@@ -428,13 +370,11 @@
       }
 
       function playSfx(type) {
-        if (!sfxEnabled) return;
+        if (!sfxEnabled || !audioCtx) return;
         try {
-          if (!audioCtx) return;
           const now = audioCtx.currentTime;
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
-
           const connectTargets = (node) => {
             node.connect(audioCtx.destination);
             if (masterDest) node.connect(masterDest);
@@ -446,47 +386,32 @@
             osc.frequency.exponentialRampToValueAtTime(760, now + 0.09);
             gain.gain.setValueAtTime(0.18, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-            osc.connect(gain);
-            connectTargets(gain);
-            osc.start(now);
-            osc.stop(now + 0.12);
           } else if (type === 'whoosh') {
             osc.type = 'triangle';
             osc.frequency.setValueAtTime(520, now);
             osc.frequency.exponentialRampToValueAtTime(120, now + 0.22);
             gain.gain.setValueAtTime(0.16, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-            osc.connect(gain);
-            connectTargets(gain);
-            osc.start(now);
-            osc.stop(now + 0.25);
           } else if (type === 'ding') {
             osc.type = 'sine';
             osc.frequency.setValueAtTime(880, now);
             osc.frequency.setValueAtTime(1318.5, now + 0.08);
             gain.gain.setValueAtTime(0.16, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
-            osc.connect(gain);
-            connectTargets(gain);
-            osc.start(now);
-            osc.stop(now + 0.38);
-          } else if (type === 'alert') {
+          } else {
             osc.type = 'sawtooth';
             osc.frequency.setValueAtTime(620, now);
             osc.frequency.setValueAtTime(440, now + 0.11);
             gain.gain.setValueAtTime(0.12, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
-            osc.connect(gain);
-            connectTargets(gain);
-            osc.start(now);
-            osc.stop(now + 0.28);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
           }
+          osc.connect(gain);
+          connectTargets(gain);
+          osc.start(now);
+          osc.stop(now + 0.3);
         } catch (_) {}
       }
 
-      // =====================================================================
-      // 3. Timeline & Auto-Fit Helpers
-      // =====================================================================
       function recalculateTimeline() {
         let cursor = 0;
         project.scenes.forEach((sc) => {
@@ -496,26 +421,20 @@
           cursor = sc.end;
         });
         project.totalDuration = Number(cursor.toFixed(2));
-        const seek = document.getElementById('seekSlider');
-        seek.max = String(project.totalDuration);
+        document.getElementById('seekSlider').max = String(project.totalDuration);
       }
 
       function getSceneAtTime(t) {
         const scenes = project.scenes;
         for (let i = 0; i < scenes.length; i++) {
-          if (t >= scenes[i].start && t < scenes[i].end) {
-            return { scene: scenes[i], index: i };
-          }
+          if (t >= scenes[i].start && t < scenes[i].end) return { scene: scenes[i], index: i };
         }
         return { scene: scenes[scenes.length - 1], index: scenes.length - 1 };
       }
 
       function stopAllSceneAudio() {
         Object.values(sceneAudioEls).forEach((el) => {
-          try {
-            el.pause();
-            el.currentTime = 0;
-          } catch (_) {}
+          try { el.pause(); el.currentTime = 0; } catch (_) {}
         });
         activeSceneAudioId = null;
         document.getElementById('activeAudioLabel').textContent = '-';
@@ -531,7 +450,6 @@
           }
           return;
         }
-
         if (activeSceneAudioId !== scene.id) {
           stopAllSceneAudio();
           activeSceneAudioId = scene.id;
@@ -545,13 +463,12 @@
         }
       }
 
-      // =====================================================================
-      // 4. AnalyserNode RMS Lip-Sync (only moves when speaking / cadence)
-      // =====================================================================
       function computeLipSync(scene, localT) {
         const threshold = Number(project.lipSyncThreshold ?? 0.015);
         const audioEl = sceneAudioEls[scene.id];
         const analyserPack = sceneAnalysers[scene.id];
+        const bar = document.getElementById('rmsMeterBar');
+        const stateTxt = document.getElementById('mouthStateText');
 
         if (audioEl && analyserPack && isPlaying && !audioEl.paused && !audioEl.ended) {
           const { analyser, dataArray } = analyserPack;
@@ -562,32 +479,18 @@
             sumSq += v * v;
           }
           const rms = Math.sqrt(sumSq / dataArray.length);
-          const bar = document.getElementById('rmsMeterBar');
-          const stateTxt = document.getElementById('mouthStateText');
           if (bar) bar.style.width = `${Math.min(100, (rms / 0.14) * 100)}%`;
-
           if (rms > threshold) {
-            if (stateTxt) {
-              stateTxt.textContent = 'กำลังพูด';
-              stateTxt.className = 'font-bold text-emerald-400';
-            }
+            if (stateTxt) { stateTxt.textContent = 'กำลังพูด'; stateTxt.className = 'font-bold text-emerald-400'; }
             return Math.min(1, (rms - threshold) * 18 + 0.35);
           }
-          if (stateTxt) {
-            stateTxt.textContent = 'หุบปาก';
-            stateTxt.className = 'font-bold text-zinc-400';
-          }
+          if (stateTxt) { stateTxt.textContent = 'หุบปาก'; stateTxt.className = 'font-bold text-zinc-400'; }
           return 0;
         }
 
-        const bar = document.getElementById('rmsMeterBar');
-        const stateTxt = document.getElementById('mouthStateText');
         if (!isPlaying) {
           if (bar) bar.style.width = '0%';
-          if (stateTxt) {
-            stateTxt.textContent = 'หุบปาก';
-            stateTxt.className = 'font-bold text-zinc-400';
-          }
+          if (stateTxt) { stateTxt.textContent = 'หุบปาก'; stateTxt.className = 'font-bold text-zinc-400'; }
           return 0;
         }
 
@@ -600,24 +503,14 @@
         if (activePhrase) {
           const cadence = Math.abs(Math.sin(localT * 14));
           if (bar) bar.style.width = `${Math.round(cadence * 45)}%`;
-          if (stateTxt) {
-            stateTxt.textContent = 'พูด (ไกด์)';
-            stateTxt.className = 'font-bold text-amber-300';
-          }
+          if (stateTxt) { stateTxt.textContent = 'พูด (ไกด์)'; stateTxt.className = 'font-bold text-amber-300'; }
           return cadence > 0.22 ? cadence : 0;
         }
-
         if (bar) bar.style.width = '0%';
-        if (stateTxt) {
-          stateTxt.textContent = 'หุบปาก';
-          stateTxt.className = 'font-bold text-zinc-400';
-        }
+        if (stateTxt) { stateTxt.textContent = 'หุบปาก'; stateTxt.className = 'font-bold text-zinc-400'; }
         return 0;
       }
 
-      // =====================================================================
-      // 5. Canvas 2D Renderer (9:16 Viral Hook + HUD Badges + Lip-Sync)
-      // =====================================================================
       function roundRectPath(x, y, w, h, r) {
         ctx.beginPath();
         ctx.roundRect(x, y, w, h, r);
@@ -628,28 +521,23 @@
         ctx.translate(x, y);
         ctx.scale(scale, scale);
         ctx.globalAlpha = alpha;
-
         ctx.fillStyle = 'rgba(0,0,0,0.42)';
         roundRectPath(-w / 2 + 4, -h / 2 + 6, w, h, 20);
         ctx.fill();
-
         ctx.fillStyle = bgColor;
         ctx.strokeStyle = '#09090b';
         ctx.lineWidth = 6;
         roundRectPath(-w / 2, -h / 2, w, h, 20);
         ctx.fill();
         ctx.stroke();
-
         ctx.strokeStyle = borderColor;
         ctx.lineWidth = 3;
         roundRectPath(-w / 2 + 3, -h / 2 + 3, w - 6, h - 6, 17);
         ctx.stroke();
-
         ctx.font = '32px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(icon, 0, label ? -12 : 2);
-
         if (label) {
           ctx.fillStyle = '#ffffff';
           ctx.font = '700 17px Prompt, sans-serif';
@@ -686,7 +574,6 @@
           ctx.textAlign = 'center';
           ctx.fillText('✖', cx, 276);
           ctx.restore();
-
           drawHudCard(175 - drift, 265 + Math.sin(t * 3.5) * 7, 155, 88, '#f97316', '#451a03', '📁', 'เอกสารกองโต', easePop);
           drawHudCard(545 + drift, 265 + Math.sin(t * 3.5 + 1.5) * 7, 155, 88, '#ef4444', '#450a0a', '⚠️', 'ไม่เชื่อมกัน!', easePop);
           drawHudCard(cx, 355 + Math.sin(t * 4) * 5, 230, 62, '#fb7185', '#09090b', '📄', 'ลายมืออ่านไม่ออก', easePop * 0.92);
@@ -701,7 +588,6 @@
             const bob = Math.sin(t * 4 + i * 1.1) * 7;
             const x = cx + it.dx;
             const y = it.dy + bob;
-
             ctx.save();
             ctx.beginPath();
             ctx.moveTo(x, y + 36);
@@ -712,10 +598,8 @@
             ctx.lineDashOffset = -t * 36;
             ctx.stroke();
             ctx.restore();
-
             drawHudCard(x, y, 118, 84, it.color, '#0f172a', it.icon, it.label, easePop);
           });
-
           const pulse = 1 + Math.sin(t * 6) * 0.04;
           ctx.save();
           ctx.translate(cx, 355);
@@ -758,7 +642,6 @@
             ctx.lineDashOffset = -t * 52;
             ctx.stroke();
             ctx.restore();
-
             const u = (t * 0.8 + i * 0.33) % 1;
             const dx = n.x + (cx - n.x) * u;
             const dy = (ny + 40) + (445 - (ny + 40)) * u;
@@ -766,7 +649,6 @@
             ctx.beginPath();
             ctx.arc(dx, dy, 6, 0, Math.PI * 2);
             ctx.fill();
-
             drawHudCard(n.x, ny, 152, 86, n.color, '#0f172a', n.icon, n.label, easePop);
           });
         } else if (scene.id === 6) {
@@ -989,11 +871,12 @@
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, W, H);
 
+        // Clean Speedlines (no transform reset seam)
         ctx.save();
         ctx.translate(W / 2, 560);
         for (let i = 0; i < 24; i++) {
-          const angle = (i / 24) * Math.PI * 2 + t * 0.15;
-          ctx.rotate(angle);
+          ctx.save();
+          ctx.rotate((i / 24) * Math.PI * 2 + t * 0.15);
           ctx.fillStyle = theme.ray;
           ctx.beginPath();
           ctx.moveTo(0, 0);
@@ -1001,21 +884,21 @@
           ctx.lineTo(14, -950);
           ctx.closePath();
           ctx.fill();
-          ctx.setTransform(1, 0, 0, 1, 0, 0);
-          ctx.translate(W / 2 + sx, H / 2 + sy);
-          ctx.scale(zoom, zoom);
-          ctx.translate(-W / 2, -H / 2);
+          ctx.restore();
         }
         ctx.restore();
 
-        ctx.fillStyle = 'rgba(9, 9, 11, 0.85)';
-        roundRectPath(36, 42, 180, 48, 24);
-        ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '700 22px Prompt, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(`Scene ${index + 1} / ${project.scenes.length}`, 126, 66);
+        // Hide Scene X/7 badge during recording for clean export
+        if (!isRecording) {
+          ctx.fillStyle = 'rgba(9, 9, 11, 0.85)';
+          roundRectPath(36, 42, 180, 48, 24);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 22px Prompt, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(`Scene ${index + 1} / ${project.scenes.length}`, 126, 66);
+        }
 
         ctx.fillStyle = '#facc15';
         ctx.font = '800 30px Prompt, sans-serif';
@@ -1034,19 +917,22 @@
         }
         drawKineticSubtitle(currentPhrase, currentPhrase ? localT - currentPhrase.at : localT, theme);
 
-        const progress = Math.min(1, t / Math.max(0.01, project.totalDuration));
-        ctx.fillStyle = 'rgba(9,9,11,0.75)';
-        ctx.fillRect(0, H - 88, W, 88);
-        ctx.fillStyle = '#27272a';
-        roundRectPath(44, H - 62, W - 88, 14, 7);
-        ctx.fill();
-        ctx.fillStyle = '#facc15';
-        roundRectPath(44, H - 62, (W - 88) * progress, 14, 7);
-        ctx.fill();
+        // Hide Footer Progress Bar & watermark text during recording
+        if (!isRecording) {
+          const progress = Math.min(1, t / Math.max(0.01, project.totalDuration));
+          ctx.fillStyle = 'rgba(9,9,11,0.75)';
+          ctx.fillRect(0, H - 88, W, 88);
+          ctx.fillStyle = '#27272a';
+          roundRectPath(44, H - 62, W - 88, 14, 7);
+          ctx.fill();
+          ctx.fillStyle = '#facc15';
+          roundRectPath(44, H - 62, (W - 88) * progress, 14, 7);
+          ctx.fill();
 
-        ctx.fillStyle = '#e4e4e7';
-        ctx.font = '600 20px Prompt, sans-serif';
-        ctx.fillText(`HIS 2D Viral Studio • ${t.toFixed(2)} / ${project.totalDuration.toFixed(2)}s`, W / 2, H - 24);
+          ctx.fillStyle = '#e4e4e7';
+          ctx.font = '600 20px Prompt, sans-serif';
+          ctx.fillText(`HIS 2D Viral Studio • ${t.toFixed(2)} / ${project.totalDuration.toFixed(2)}s`, W / 2, H - 24);
+        }
 
         ctx.restore();
 
@@ -1082,9 +968,6 @@
         requestAnimationFrame(loop);
       }
 
-      // =====================================================================
-      // 6. MediaRecorder Export (Canvas + Persistent Web Audio masterDest)
-      // =====================================================================
       async function startRecording() {
         try {
           await ensureAudioContext();
@@ -1133,7 +1016,7 @@
           document.getElementById('playBtn').textContent = '⏸ พัก';
           document.getElementById('recordBtn').textContent = '⏹ หยุดบันทึก';
           document.getElementById('statusBadge').textContent = `กำลังบันทึก (${audioTracks.length} เสียง)`;
-          showToast(`เริ่มบันทึกวิดีโอ 9:16 พร้อมเสียง (${audioTracks.length} แทร็ก) แล้วครับ`);
+          showToast(`เริ่มบันทึกวิดีโอ 9:16 แบบคลีนพร้อมเสียง (${audioTracks.length} แทร็ก) แล้วครับ`);
         } catch (err) {
           showToast('เบราว์เซอร์นี้ไม่รองรับการบันทึกวิดีโอแบบผสมเสียง: ' + err.message, 'error');
         }
@@ -1152,9 +1035,6 @@
         }
       }
 
-      // =====================================================================
-      // 7. UI Rendering, Local Library & JSON Import/Export
-      // =====================================================================
       function updateAutoFitCount() {
         const count = Object.keys(sceneAudioEls).length;
         document.getElementById('audioFitCount').textContent = `Auto-Fit ${count}/${project.scenes.length}`;
@@ -1241,11 +1121,7 @@
       }
 
       function getSavedLibrary() {
-        try {
-          return JSON.parse(localStorage.getItem(LIBRARY_KEY) || '[]');
-        } catch (_) {
-          return [];
-        }
+        try { return JSON.parse(localStorage.getItem(LIBRARY_KEY) || '[]'); } catch (_) { return []; }
       }
 
       function setSavedLibrary(list) {
@@ -1318,9 +1194,6 @@
         renderFrame(0);
       }
 
-      // =====================================================================
-      // 8. Event Listeners & Init
-      // =====================================================================
       document.getElementById('playBtn').addEventListener('click', async () => {
         await ensureAudioContext();
         isPlaying = !isPlaying;
@@ -1342,10 +1215,7 @@
         lastTriggeredSceneId = null;
         lastTriggeredPhraseKey = '';
         stopAllSceneAudio();
-        if (bgmEl) {
-          bgmEl.pause();
-          bgmEl.currentTime = 0;
-        }
+        if (bgmEl) { bgmEl.pause(); bgmEl.currentTime = 0; }
         document.getElementById('playBtn').textContent = '▶ เล่น';
         renderFrame(0);
       });
@@ -1361,10 +1231,7 @@
       });
 
       document.querySelectorAll('.sfx-test').forEach((btn) => {
-        btn.addEventListener('click', async () => {
-          await ensureAudioContext();
-          playSfx(btn.dataset.sfx);
-        });
+        btn.addEventListener('click', async () => { await ensureAudioContext(); playSfx(btn.dataset.sfx); });
       });
 
       document.getElementById('seekSlider').addEventListener('input', (e) => {
@@ -1431,8 +1298,7 @@
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         try {
-          const text = await file.text();
-          const parsed = JSON.parse(text);
+          const parsed = JSON.parse(await file.text());
           applyProjectData(parsed);
           showToast(`นำเข้า ${file.name} สำเร็จแล้วครับ`);
         } catch (err) {
@@ -1447,7 +1313,7 @@
           const data = await res.json();
           applyProjectData(data);
           showToast('โหลด ./presets/His.json สำเร็จแล้วครับ');
-        } catch (err) {
+        } catch (_) {
           showToast('ไม่พบ ./presets/His.json บนเซิร์ฟเวอร์ (ใช้ปุ่ม Import JSON แทนได้ครับ)', 'error');
         }
       });
@@ -1458,7 +1324,6 @@
         navigator.clipboard?.writeText(text).then(() => showToast('คัดลอกสคริปต์ทั้ง 7 ซีนแล้วครับ'));
       });
 
-      // Boot
       applyProjectData(DEFAULT_PROJECT);
       renderLibrary();
       requestAnimationFrame(loop);
